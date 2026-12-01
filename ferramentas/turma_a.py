@@ -24,7 +24,7 @@ EXTRA = {
              {"t": "🏠😴", "o": ["I was at home. I was tired.", "I were at home. I were tired.", "I was at school. I was hungry."]},
              {"t": "🏖️☀️🥵", "o": ["It was hot at the beach.", "It were hot at the beach.", "It was cold at the beach."]},
              {"t": "👦👧🍕😋", "o": ["My friends were hungry.", "My friends was hungry.", "My friends were angry."]}]})],
- "2026-12-08-new-verbs": [hw([GAMES, ("🎙️ Audio for the teacher", "30 seconds: 3 things you did last weekend. I ate... I bought... I slept...")]),
+ "2026-12-08-new-verbs": [hw([GAMES, ("🎯 Quiz with mom", "Mom says a verb in Portuguese. You say it in English! comprou ➜ bought")]),
     bonus("Emoji past 🎮", {"name": "Bonus", "tip": "Look at the emojis and choose the verb.",
       "qs": [{"t": "🛒🎮 I ___ a new game.", "o": ["bought", "buyed", "took"]}, {"t": "🧃 She ___ orange juice.", "o": ["drank", "drinked", "made"]},
              {"t": "😴🛏️ He ___ for ten hours!", "o": ["slept", "sleeped", "got"]}, {"t": "🎂 My mom ___ a cake.", "o": ["made", "maked", "gave"]},
@@ -36,7 +36,7 @@ EXTRA = {
              {"t": "Did you watch anime? ✅📺", "o": ["Yes, I did.", "No, I didn't.", "Yes, I watched did."]},
              {"t": "Did you go to the beach? ❌🏖️", "o": ["No, I didn't.", "Yes, I did.", "No, I wasn't."]},
              {"t": "🎮 ➜ Make the question", "o": ["Did you play video games?", "Did you played video games?", "You did play video games?"]}]})],
- "2026-12-22-final-match": [hw([("📱 Vacation challenge", "1 round per week, 10 minutes."), ("📸🎙️ Vacation audio", "Once a week: send me a photo of something you did + 1 sentence. I went to the beach!")]),
+ "2026-12-22-final-match": [hw([("📱 Vacation challenge", "1 round per week, 10 minutes."), ("🎓 Teach mom", "Show mom your certificate and teach her 3 sentences you learned this year!"), ("📸🎙️ Vacation audio", "Once a week: send me a photo of something you did + 1 sentence. I went to the beach!")]),
     bonus("Penalty shootout! ⚽", {"html": P("I say a verb. You have 5 seconds to say the past. Correct = GOAL! Then you say a verb and I take the penalty.") +
       boxes([B("go"), B("eat"), B("buy"), B("sleep"), B("win"), B("see"), B("make"), B("drink"), B("take"), B("play")])})],
 }
