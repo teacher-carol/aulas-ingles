@@ -24,7 +24,7 @@ EXTRA = {
              {"t": "🏠😴", "o": ["I was at home. I was tired.", "I were at home. I were tired.", "I was at school. I was hungry."]},
              {"t": "🏖️☀️🥵", "o": ["It was hot at the beach.", "It were hot at the beach.", "It was cold at the beach."]},
              {"t": "👦👧🍕😋", "o": ["My friends were hungry.", "My friends was hungry.", "My friends were angry."]}]})],
- "2026-12-08-new-verbs": [hw([GAMES, ("🎯 Quiz with mom", "Mom says a verb in Portuguese. You say it in English! comprou ➜ bought")]),
+ "2026-12-08-new-verbs": [hw([GAMES, ("🎓 Teach mom", "Choose 3 verbs on the website cards and teach them to mom. Today YOU are the teacher!")]),
     bonus("Emoji past 🎮", {"name": "Bonus", "tip": "Look at the emojis and choose the verb.",
       "qs": [{"t": "🛒🎮 I ___ a new game.", "o": ["bought", "buyed", "took"]}, {"t": "🧃 She ___ orange juice.", "o": ["drank", "drinked", "made"]},
              {"t": "😴🛏️ He ___ for ten hours!", "o": ["slept", "sleeped", "got"]}, {"t": "🎂 My mom ___ a cake.", "o": ["made", "maked", "gave"]},
