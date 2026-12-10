@@ -29,7 +29,12 @@ EXTRA = {
       "qs": [{"t": "🛒🎮 I ___ a new game.", "o": ["bought", "buyed", "took"]}, {"t": "🧃 She ___ orange juice.", "o": ["drank", "drinked", "made"]},
              {"t": "😴🛏️ He ___ for ten hours!", "o": ["slept", "sleeped", "got"]}, {"t": "🎂 My mom ___ a cake.", "o": ["made", "maked", "gave"]},
              {"t": "🎁 I ___ a present to my friend.", "o": ["gave", "gived", "came"]}]})],
- "2026-12-15-did-you": [hw([GAMES]),
+ "2026-12-15-did-you": [{"cls": "accent", "k": "Teach mom 🎓", "h": "Today YOU are the teacher!", "html":
+        B("Yesterday I slept a lot. 😴") + P("(Ontem eu dormi muito.)") +
+        boxes(["<h3>1️⃣</h3><p>Say it slowly, word by word. Mom repeats.</p>", "<h3>2️⃣</h3><p>Say the whole sentence. Mom repeats.</p>",
+               "<h3>3️⃣</h3><p>Mom says it alone! 🎉 Record an audio and send it to me.</p>"]) +
+        P("Let's practice now: I am your mom! 😄")},
+    hw([GAMES, ("🎓 Teach mom", "Teach mom the sentence: Yesterday I slept a lot. Record her audio and send it to me!")]),
     bonus("Emoji answers ✅❌", {"name": "Bonus", "tip": "Look at the emoji and answer!",
       "qs": [{"t": "Did you play football? ✅⚽", "o": ["Yes, I did.", "No, I didn't.", "Yes, I do."]},
              {"t": "Did you eat sushi? ❌🍣", "o": ["No, I didn't.", "Yes, I did.", "No, I don't."]},
