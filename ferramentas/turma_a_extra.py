@@ -40,6 +40,15 @@ page("Christmas Time (aula)", ST, "aula:a:" + d, [
         "<h3>🇦🇺 Australia</h3><p>It's summer too! People have barbecues.</p>",
         "<h3>🇫🇮 Finland</h3><p>It's very cold and dark. There is a lot of snow.</p>"])},
     {"k": "Exercise 2", "name": "True or false", "h": "True or false?", "qs": TF},
+    {"cls": "accent", "k": "Speaking · 7 min", "h": "Christmas with your family 👨‍👩‍👧‍👦", "html":
+        P("Answer: Yes, I do. / No, I don't. Then ask me!") + boxes([
+        "<h3>Do you meet all your family?</h3><p>(Você se reúne com a família toda?)</p>",
+        "<h3>Do you eat a big dinner?</h3><p>(Vocês fazem uma ceia grande?)</p>",
+        "<h3>Do you give presents?</h3><p>(Vocês trocam presentes?)</p>",
+        "<h3>Do you decorate a tree?</h3><p>(Vocês montam árvore?)</p>",
+        "<h3>Do you stay up late?</h3><p>(Você fica acordado até tarde?)</p>",
+        "<h3>Do you go to the beach?</h3><p>(Vocês vão à praia?)</p>"]) +
+        model(["At Christmas, I meet my grandma and my cousins. We eat a big dinner."], "At Christmas, I meet my ______.")},
     {"cls": "dark", "k": "Remember the past?", "h": "Last December...", "html":
         model(["Last December, I <b>ate</b> a lot of food.", "I <b>got</b> a new ball. It <b>was</b> great!"], "Last December, I ______.") +
         P("Remember: <b>Did</b> you <b>get</b> a present? ➜ Yes, I <b>did</b>. / No, I <b>didn't</b>.")},
