@@ -278,9 +278,9 @@ page("Did you score? (aula)", ST, "aula:" + d, [
         P("I think of something I did yesterday. You ask: Did you ...? I answer: Yes, I did / No, I didn't.") +
         B("You have 10 questions to guess!") +
         P("Need help? Use these questions:") +
-        boxes([B("📺 Did you watch TV?"), B("🎮 Did you play video games?"), B("⚽ Did you play football?"),
-               B("🍕 Did you eat pizza?"), B("🏖️ Did you go to the beach?"), B("🛒 Did you go shopping?"),
-               B("🍳 Did you cook?"), B("😴 Did you sleep a lot?"), B("📖 Did you read a book?"), B("👫 Did you visit a friend?")])},
+        boxes([P("📺 Did you watch TV?"), P("🎮 Did you play video games?"), P("⚽ Did you play football?"),
+               P("🍕 Did you eat pizza?"), P("🏖️ Did you go to the beach?"), P("🛒 Did you go shopping?"),
+               P("🍳 Did you cook?"), P("😴 Did you sleep a lot?"), P("📖 Did you read a book?"), P("👫 Did you visit a friend?")])},
     {"k": "Wrap-up", "h": "Great job today! 🎉", "html": boxes([
         "<h3>Question</h3><p>Did you play?</p>", "<h3>Answers</h3><p>Yes, I did. ✅</p><p>No, I didn't. ❌</p>"])},
 ], f"{R}/{d}/aula/index.html")
