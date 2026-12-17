@@ -27,6 +27,30 @@ PHRASES = [(a, b, a) for a, b in [("I'm going to move.", "a plan"), ("It will ne
            ("Mark my words.", "you'll see I'm right"), ("No way!", "surprise!"),
            ("Bad news...", "something went wrong"), ("Good for her!", "support")]]
 
+GOSSIP_QS = [
+    "Are you going to celebrate Christmas with your whole family this year?",
+    "Where are you going to celebrate it? Whose house is it going to be at?",
+    "What about New Year's Eve? Where are you going to spend it? With who?",
+    "Has your family ever had a fight at Christmas or New Year's dinner? What happened? 😬",
+    "Who is the biggest gossip at family gatherings? 👀",
+    "What's the most common question relatives ask you at family parties? 😂",
+    "Has anyone ever made a big announcement at a family dinner? What did they say?",
+    "Who always arrives late to family gatherings?",
+    "Who always brings the same food every year? Is it good? 🍗",
+    "Has anyone ever said something embarrassing at a family party?",
+    "Who talks about politics or football and starts a discussion? 🔥",
+    "Which relative always gives advice that nobody asked for?",
+    "Who do you avoid sitting next to at family dinners? Why? 🙈",
+    "What's the funniest thing that ever happened at a family gathering?",
+    "What do you think will happen at the next family gathering?"]
+REVEAL = ('<style>.rvg{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:10px}'
+          '.rv{background:rgba(0,0,0,.18);border-radius:14px;padding:10px;min-height:110px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center}'
+          '.rv b{font-size:34px}.rv span{display:none;font-size:18px;line-height:1.25}'
+          '.rv.on{background:#fff;color:#1c1a17}.rv.on b{display:none}.rv.on span{display:block}'
+          '@media(max-width:700px){.rvg{grid-template-columns:repeat(3,1fr)}}</style><div class="rvg">' +
+          "".join('<div class="rv" onclick="this.className=&quot;rv on&quot;"><b>%d</b><span>%s</span></div>' % (i, q.replace("'", "&#39;"))
+                  for i, q in enumerate(GOSSIP_QS, 1)) + '</div>')
+
 d = "extra-big-announcement"
 page("The Big Announcement (aula)", ST, "aula:b:" + d, [
     {"cls": "dark", "k": "Extra class · going to × will", "h": "The Big Announcement 📣", "h1": True,
@@ -71,9 +95,8 @@ page("The Big Announcement (aula)", ST, "aula:b:" + d, [
         B("You finished the year! 🎉") + P("Your certificate is here! And your vacation challenge is on the website. See you on February 2! 💙")},
     {"cls": "dark", "k": "Homework 📝", "h": "Your homework this week", "html": boxes([
         "<h3>📱 Games + 🎙️ audio</h3><p>Play the 4 games and record a 1-minute audio: your big announcement (3 plans with going to) and how your family will react (2 predictions with will). The link is on WhatsApp.</p>"])},
-    {"cls": "accent", "k": "Extra time? ⭐ Bonus", "h": "Fortune teller 🔮", "html":
-        P("Predict my future! Then I predict yours.") + boxes([B("💼 job"), B("🏠 home"), B("✈️ travel"), B("🐱 pets"), B("💍 love")]) +
-        model(["In 2030, you will live in Canada with three cats!"], "In 2030, you will ______.")},
+    {"cls": "accent", "k": "Extra time? ⭐ Bonus", "h": "Family gatherings: spill the tea! ☕", "html":
+        P("Click a number to see the question. Answer it, then ask me!") + REVEAL},
 ], f"{R}/{d}/aula/index.html")
 
 page("The Big Announcement (homework)", ST, "tarefa:b:" + d, [
