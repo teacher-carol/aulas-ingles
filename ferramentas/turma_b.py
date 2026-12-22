@@ -15,6 +15,16 @@ def model(read, frame):
 def hw(items): return {"cls": "dark", "k": "Homework 📝", "h": "Your homework this week", "html": boxes([f"<h3>{a}</h3><p>{b}</p>" for a, b in items])}
 def bonus(h, html): return {"cls": "accent", "k": "Extra time? ⭐ Bonus", "h": h, "html": html}
 GAMES = lambda topic: ("📱 Games + 🎙️ audio", f"Play the 4 games and record the 1-minute audio: {topic}. The link is on WhatsApp.")
+
+RV_CSS = ('<style>.rvg{display:grid;gap:10px;margin:8px 0 14px}'
+          '.rv{background:rgba(0,0,0,.18);border-radius:14px;padding:10px;min-height:80px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center}'
+          '.rv b{font-size:30px}.rv span{display:none;font-size:18px;line-height:1.25}'
+          '.rv.on{background:#fff;color:#1c1a17}.rv.on b{display:none}.rv.on span{display:block}'
+          '@media(max-width:700px){.rvg{grid-template-columns:repeat(2,1fr)!important}}</style>')
+def reveal_cards(items, cols=5):
+    return ('<div class="rvg" style="grid-template-columns:repeat(%d,1fr)">' % cols +
+            "".join('<div class="rv" onclick="this.className=&quot;rv on&quot;"><b>%d</b><span>%s</span></div>' % (i, t.replace("'", "&#39;"))
+                    for i, t in enumerate(items, 1)) + '</div>')
 EXTRA = {
  "2026-11-24-past-simple": [hw([GAMES("your last weekend"), ("✍️ Writing", "My detox day: 6 to 8 sentences. What did you do? How did you feel? Use 3 irregular verbs. Send it on WhatsApp.")]),
     bonus("The alibi game 🕵️", P("Something strange happened last Saturday at 8 pm, and you are a suspect! Tell me your alibi.") + boxes([
@@ -31,9 +41,23 @@ EXTRA = {
     bonus("Fortune teller 🔮", P("Predict my future! Then I predict yours.") + boxes([B("💼 job"), B("🏠 home"), B("✈️ travel"), B("🐱 pets"), B("🎸 hobby")]) +
         model(["In 2030, you will live by the beach. I think you'll have three cats!"], "In 2030, you will ______. I think you'll ______."))],
  "2026-12-22-final-review": [hw([("📱 Vacation challenge", "1 round per week + 1 audio per week."), ("✍️ Writing", "My year in English: 80 to 100 words. What did you learn? What are you going to learn in 2027? Send it on WhatsApp.")]),
-    bonus("Taboo 🤐", P("Describe the word without saying it. I have to guess!") +
-        boxes([B("screen time"), B("notification"), B("detox"), B("passport"), B("souvenir"), B("goal"), B("airport"), B("give up")]) +
-        model(["It's a thing that... · It's when you... · You use it to..."], "It's a place where you ______."))],
+    bonus("Taboo 🤐", P("Describe the word without saying it. The other person guesses! Open your cards on YOUR device, so only you can see them.") +
+        RV_CSS + '<p class="big">🎓 Student\'s cards</p>' + reveal_cards(["screen time", "passport", "gossip", "goal", "airport"], cols=5) +
+        '<p class="big">👩‍🏫 Teacher\'s cards</p>' + reveal_cards(["notification", "detox", "souvenir", "mother-in-law", "give up"], cols=5) +
+        P("Help: It's a thing that... · It's a person who... · It's when you... · You use it to...")),
+    bonus("Looking back, looking ahead 🔭", P("Click a number. Answer, then ask me the same question!") + RV_CSS + reveal_cards([
+        "What was the best moment of your year?",
+        "What's something new you tried this year?",
+        "What's the most useful thing you learned in English this year?",
+        "Have you ever felt proud of your English? When?",
+        "What was the funniest thing that happened to you this year?",
+        "Which class did you like the most this year? Why?",
+        "What are you going to do on vacation?",
+        "What's one goal you're going to work on in 2027?",
+        "What do you think will be different in your life next year?",
+        "Where would you like to travel in 2027? Why?",
+        "What's a habit you want to change next year?",
+        "What advice would you give to someone who is starting to learn English?"], cols=4))],
 }
 _page = page
 def page(title, st, key, slides, path):
