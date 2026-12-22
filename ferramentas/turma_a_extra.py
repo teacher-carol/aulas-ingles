@@ -25,6 +25,29 @@ TF = [{"t": "In Brazil, Christmas is in summer. It's hot! ☀️", "o": ["True",
       {"t": "In Finland, Christmas is very cold and dark. 🌙", "o": ["True", "False"]},
       {"t": "Reindeer are small dogs. 🐕", "o": ["False", "True"]}]
 
+
+RV_CSS = ('<style>.rvg{display:grid;gap:10px;margin:8px 0 12px}'
+          '.rv{background:rgba(0,0,0,.18);border-radius:14px;padding:10px;min-height:92px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}'
+          '.rv b{font-size:30px}.rv span,.rv i{display:none}.rv span{font-size:18px;line-height:1.25}.rv i{font-size:14px;opacity:.7;margin-top:4px}'
+          '.rv.on{background:#fff;color:#1c1a17}.rv.on b{display:none}.rv.on span,.rv.on i{display:block}'
+          '@media(max-width:700px){.rvg{grid-template-columns:repeat(2,1fr)!important}}</style>')
+def reveal_cards(items, cols=4):
+    return ('<div class="rvg" style="grid-template-columns:repeat(%d,1fr)">' % cols +
+            "".join('<div class="rv" onclick="this.className=&quot;rv on&quot;"><b>%d</b><span>%s</span><i>%s</i></div>' % (n, en.replace("'", "&#39;"), pt)
+                    for n, (en, pt) in enumerate(items, 1)) + '</div>')
+CONV = [("Is Christmas at your house this year? 🏠", "O Natal vai ser na sua casa?"),
+        ("Who is at your Christmas dinner? 👨‍👩‍👧", "Quem vai estar na sua ceia?"),
+        ("What do you want for Christmas? 🎁", "O que você quer de presente?"),
+        ("What is your favorite Christmas food? 🍗", "Qual sua comida de Natal favorita?"),
+        ("Where is your New Year's party? 🎆", "Onde vai ser seu Ano Novo?"),
+        ("Do you watch the fireworks? ✨", "Você assiste aos fogos?"),
+        ("What do you want to do on vacation? 🏖️", "O que você quer fazer nas férias?"),
+        ("What do you want to learn in 2027? 📚", "O que você quer aprender em 2027?"),
+        ("What game do you want to play in 2027? 🎮", "Que jogo você quer jogar em 2027?"),
+        ("What was the best thing this year? ⭐", "Qual foi a melhor coisa deste ano?"),
+        ("Do you want to travel in 2027? Where? ✈️", "Você quer viajar em 2027? Para onde?"),
+        ("What is your goal for 2027? 🏆", "Qual é sua meta para 2027?")]
+
 d = "extra-christmas"
 page("Christmas Time (aula)", ST, "aula:a:" + d, [
     {"cls": "dark", "k": "Extra class · Christmas", "h": "Christmas Time! 🎄", "h1": True, "html": B("Words, fun facts and stories")},
@@ -59,6 +82,9 @@ page("Christmas Time (aula)", ST, "aula:a:" + d, [
     {"cls": "accent", "k": "Speaking · 8 min", "h": "Interview time! 🎤", "html":
         P("Ask me, then I ask you. Answer: Yes, I did. / No, I didn't.") + boxes([
         B("Did you get a present last year?"), B("Did you eat a lot?"), B("Did you go to the beach?"), B("Did you watch a movie?")])},
+    {"cls": "accent", "k": "Conversation cards 🎲", "h": "Click and answer!", "html":
+        P("Click a number. Answer, then ask me! Help: Yes, it is. · Yes, I do. · No, I don't. · I want to ... · My ...") + RV_CSS + reveal_cards(CONV) +
+        model(["I want to play football more in 2027. ⚽"], "In 2027, I want to ______.")},
     {"cls": "dark", "k": "Wrap-up", "h": "Great job today! 🎯", "html": boxes([
         "<h3>Words</h3><p>tree, star, present, snow...</p>", "<h3>Fun facts</h3><p>Brazil, Japan, Australia, Finland</p>",
         "<h3>Past</h3><p>Did you...? Yes, I did!</p>"])},
