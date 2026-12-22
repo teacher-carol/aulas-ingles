@@ -42,7 +42,7 @@ EXTRA = {
         model(["In 2030, you will live by the beach. I think you'll have three cats!"], "In 2030, you will ______. I think you'll ______."))],
  "2026-12-22-final-review": [hw([("📱 Vacation challenge", "1 round per week + 1 audio per week."), ("✍️ Writing", "My year in English: 80 to 100 words. What did you learn? What are you going to learn in 2027? Send it on WhatsApp.")]),
     bonus("Taboo 🤐", P("Describe the word without saying it. The other person guesses! Open your cards on YOUR device, so only you can see them.") +
-        RV_CSS + '<p class="big">🎓 Student\'s cards</p>' + reveal_cards(["screen time", "passport", "gossip", "goal", "airport"], cols=5) +
+        RV_CSS + '<p class="big">🎓 Student\'s cards</p>' + reveal_cards(["selfie", "beach", "hotel", "birthday", "homework"], cols=5) +
         '<p class="big">👩‍🏫 Teacher\'s cards</p>' + reveal_cards(["notification", "detox", "souvenir", "mother-in-law", "give up"], cols=5) +
         P("Help: It's a thing that... · It's a person who... · It's when you... · You use it to...")),
     bonus("Looking back, looking ahead 🔭", P("Click a number. Answer, then ask me the same question!") + RV_CSS + reveal_cards([
